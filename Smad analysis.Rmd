@@ -1,0 +1,54 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+```{r}
+library(Seurat)
+library(ggplot2)
+library(viridis)
+library(dplyr)
+library(pheatmap)
+library(tidyr)
+```
+
+```{r}
+seurat <- readRDS("C:/...../seurat_NOX.rds")
+```
+
+#Subset timepoints
+```{r}
+seurat_P3 <- colnames(seurat)[seurat$Age %in% c("P3")]
+seurat_P3<- subset(seurat, cells=seurat_P3)
+seurat_P7 <- colnames(seurat)[seurat$Age %in% c("P7")]
+seurat_P7<- subset(seurat, cells=seurat_P7)
+seurat_P14 <- colnames(seurat)[seurat$Age %in% c("P14")]
+seurat_P14<- subset(seurat, cells=seurat_P14)
+```
+
+#Dotplots
+```{r}
+genes.to.plot <- c("Smad1", "Smad5", "Smad9") 
+seurat_P3 <- ScaleData(seurat_P3, features = genes.to.plot)
+DotPlot <- DotPlot(seurat_P3, features = rev(genes.to.plot), cols=c("deepskyblue", "navy"), group.by="Niche", dot.scale = 10) + RotatedAxis()
+ggsave(DotPlot,filename="E:/.../Dotplot_P3.png", width=5, height=5, dpi=600)
+```
+
+```{r}
+genes.to.plot <- c("Smad1", "Smad5", "Smad9") 
+seurat_P7 <- ScaleData(seurat_P7, features = genes.to.plot)
+DotPlot <- DotPlot(seurat_P7, features = rev(genes.to.plot), cols=c("deepskyblue", "navy"), group.by="Niche", dot.scale = 10) + RotatedAxis()
+ggsave(DotPlot,filename="E:/.../Dotplot_P7.png", width=5, height=5, dpi=600)
+```
+
+```{r}
+genes.to.plot <- c("Smad1", "Smad5", "Smad9") 
+seurat_P14 <- ScaleData(seurat_P14, features = genes.to.plot)
+DotPlot <- DotPlot(seurat_P14, features = rev(genes.to.plot), cols=c("deepskyblue", "navy"), group.by="Niche", dot.scale = 10) + RotatedAxis()
+ggsave(DotPlot,filename="E:/.../Dotplot_P14.png", width=5, height=5, dpi=600)
+```
+
+
+
+
+
